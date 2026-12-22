@@ -52,3 +52,35 @@ $('internship-form').addEventListener('submit',async e=>{e.preventDefault();cons
 $('activity-form').addEventListener('submit',async e=>{e.preventDefault();const {error}=await supabase.from('activity_records').insert({student_id:$('activity-student').value,category:$('activity-category').value,hours:Number($('activity-hours').value),points:Number($('activity-points').value),description:$('activity-description').value.trim(),recorded_by:currentUser.id});if(error)return toast(error.message,true);e.target.reset();toast('Student contribution saved.');await loadAdmin()});
 
 if(!configured){showAuth('login');toast('Setup needed: add your Supabase project URL and public key to config.js.',true)}else{supabase.auth.getSession().then(async({data:{session}})=>{if(session){currentUser=session.user;try{await refreshAll()}catch(err){toast(err.message,true)}}else showAuth('login')});supabase.auth.onAuthStateChange(async(_event,session)=>{if(session&&!currentUser){currentUser=session.user;try{await refreshAll()}catch(err){toast(err.message,true)}}else if(!session){currentUser=null;currentProfile=null;showAuth('login')}})}
+export function EducateHeader({ onSelectDept }) {
+  const departments = [
+    "Arabic Language",
+    "English Language",
+    "Mathematics",
+    "Science",
+    "Educational Psychology",
+  ];
+
+  return (
+    <header style={{ fontFamily: "'Figtree', sans-serif", background: "#FAF6EE", color: "#4A1525", borderBottom: "2px solid #C59B27", padding: "16px 24px" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", flexWrap: "wrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <img src="./logo.png" alt="Educate KRD" style={{ height: "40px", width: "auto" }} />
+          <strong>Educate KRD</strong>
+        </div>
+        <nav style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+          {departments.map((dept) => (
+            <button
+              key={dept}
+              type="button"
+              onClick={() => onSelectDept && onSelectDept(dept)}
+              style={{ background: "#4A1525", color: "#FAF6EE", border: "1px solid #C59B27", borderRadius: "8px", padding: "6px 12px", cursor: "pointer" }}
+            >
+              {dept}
+            </button>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
