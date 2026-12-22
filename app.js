@@ -65,7 +65,7 @@ export function EducateHeader({ onSelectDept }) {
     <header style={{ fontFamily: "'Figtree', sans-serif", background: "#FAF6EE", color: "#4A1525", borderBottom: "2px solid #C59B27", padding: "16px 24px" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", flexWrap: "wrap" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <img src="./logo.png" alt="Educate KRD" style={{ height: "40px", width: "auto" }} />
+          <img src="./Educate KRD stacked on maroon.png" alt="Educate KRD" style={{ height: "40px", width: "auto" }} />
           <strong>Educate KRD</strong>
         </div>
         <nav style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
