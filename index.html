@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#66030C" />
+  <meta name="description" content="Educate KRD student portal: events, courses, volunteering and teaching progress." />
+  <title>Educate KRD | Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <main id="auth-view" class="auth-shell">
+    <section class="auth-brand">
+      <div class="brand-lockup"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="9" r="5"/><path d="M9 18 Q29 43 57 13 Q45 42 31 42 Q16 40 9 18Z"/><path d="M31 41 L31 52 M31 52 Q17 41 4 48 L4 54 Q18 47 31 59 Q45 47 60 54 L60 48 Q45 41 31 52Z"/></svg></span><span>Educate.KRD</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow">THE STUDENT COMMUNITY PORTAL</p>
+        <h1>SPEAK UP.<br><em>TEACH UP.</em><br>EDUCATE KRD.</h1>
+        <p>Learn. Lead. Make a difference.</p>
+      </div>
+      <p class="brand-foot">A community of future educators and changemakers.</p>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-tabs"><button class="tab active" id="show-login">Log in</button><button class="tab" id="show-signup">Create account</button></div>
+        <form id="login-form" class="form-stack">
+          <div><p class="eyebrow ink">WELCOME BACK</p><h2>Log in to your portal</h2><p class="muted">Continue where you left off.</p></div>
+          <label>Email address<input id="login-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label>Password<input id="login-password" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+          <button class="btn btn-primary" type="submit">Log in <span>→</span></button>
+          <button class="text-button" type="button" id="forgot-password">Forgot password?</button>
+        </form>
+        <form id="signup-form" class="form-stack hidden">
+          <div><p class="eyebrow ink">JOIN THE COMMUNITY</p><h2>Create your student account</h2><p class="muted">Use your own details. Your account will be reviewed by the team if needed.</p></div>
+          <label>Full name<input id="signup-name" type="text" autocomplete="name" required maxlength="120" placeholder="Your full name"></label>
+          <label>Phone number<input id="signup-phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="07XX XXX XXXX"></label>
+          <label>College ID<input id="signup-college-id" type="text" required maxlength="60" placeholder="Your college ID"></label>
+          <label>University email<input id="signup-email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+          <label>Password<input id="signup-password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters"></label>
+          <button class="btn btn-primary" type="submit">Create account <span>→</span></button>
+          <p class="fine-print">By creating an account, you agree to use the portal respectfully and provide accurate information.</p>
+        </form>
+        <p class="auth-note">Educate KRD · Student Portal</p>
+      </div>
+    </section>
+  </main>
+
+  <main id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand-lockup side-brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="9" r="5"/><path d="M9 18 Q29 43 57 13 Q45 42 31 42 Q16 40 9 18Z"/><path d="M31 41 L31 52 M31 52 Q17 41 4 48 L4 54 Q18 47 31 59 Q45 47 60 54 L60 48 Q45 41 31 52Z"/></svg></span><span>Educate.KRD</span></a>
+      <p class="side-label">MENU</p>
+      <nav class="side-nav">
+        <button class="nav-link active" data-section="home"><span>⌂</span> Overview</button>
+        <button class="nav-link" data-section="events"><span>▦</span> Events</button>
+        <button class="nav-link" data-section="courses"><span>▤</span> Courses</button>
+        <button class="nav-link" data-section="internships"><span>↗</span> Internships</button>
+        <button class="nav-link" data-section="activity"><span>◷</span> My activity</button>
+        <button class="nav-link admin-only hidden" data-section="admin"><span>⚙</span> Administration</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="mini-profile"><div class="avatar" id="side-avatar">S</div><div><strong id="side-name">Student</strong><small id="side-role">Student</small></div></div><button id="logout-button" class="logout">↪ Log out</button></div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar"><div><p class="eyebrow ink">EDUCATE KRD COMMUNITY</p><h2 id="page-heading">Overview</h2></div><div class="topbar-right"><span class="status-dot"></span><span>Student portal</span><div class="avatar" id="top-avatar">S</div></div></header>
+      <div class="content-area">
+        <section id="section-home" class="page-section">
+          <div class="welcome-banner"><div><p class="eyebrow light">YOUR JOURNEY STARTS HERE</p><h1>SPEAK UP. <em>TEACH UP.</em><br>EDUCATE KRD.</h1><p>Learn together. Lead with purpose. Make an impact.</p></div><div class="banner-seal">E<span>KRD</span></div></div>
+          <div class="welcome-line"><div><h2 id="welcome-name">Welcome!</h2><p class="muted">Here's your contribution so far.</p></div><span class="member-pill">● MEMBER</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-icon gold">✦</div><p>Points earned</p><strong id="points-total">0</strong><small>Keep participating</small></article>
+            <article class="stat-card"><div class="stat-icon blue">♡</div><p>Volunteering hours</p><strong id="volunteer-total">0</strong><small>Time given to the community</small></article>
+            <article class="stat-card"><div class="stat-icon rust">▱</div><p>Teaching hours</p><strong id="teaching-total">0</strong><small>Time spent teaching others</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel calendar-panel"><div class="panel-heading"><div><p class="eyebrow ink">DON'T MISS OUT</p><h3>Upcoming events</h3></div><button class="link-button" data-go="events">View all →</button></div><div id="home-events" class="event-list"><p class="empty-state">Loading events…</p></div></article>
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow ink">KEEP GROWING</p><h3>Available courses</h3></div><button class="link-button" data-go="courses">Explore →</button></div><div id="home-courses" class="course-list"><p class="empty-state">Loading courses…</p></div></article>
+          </div>
+          <article class="panel calendar-month-panel"><div class="panel-heading"><div><p class="eyebrow ink">YOUR SCHEDULE</p><h3>Event calendar</h3></div><div class="calendar-controls"><button id="prev-month" aria-label="Previous month">‹</button><strong id="calendar-month-label"></strong><button id="next-month" aria-label="Next month">›</button></div></div><div class="calendar-grid" id="calendar-grid"></div><div class="calendar-legend"><span><i></i> Scheduled event</span><span class="muted">Select an event to see its details in Events.</span></div></article>
+        </section>
+
+        <section id="section-events" class="page-section hidden"><div class="section-intro"><p class="eyebrow ink">GET INVOLVED</p><h2>Events & workshops</h2><p class="muted">Discover what's coming up and register for activities.</p></div><div id="all-events" class="cards-grid"></div></section>
+        <section id="section-courses" class="page-section hidden"><div class="section-intro"><p class="eyebrow ink">LEARN SOMETHING NEW</p><h2>Free courses & learning programmes</h2><p class="muted">Join free courses, summer learning programmes and practical training opportunities.</p></div><div id="all-courses" class="cards-grid"></div></section>
+        <section id="section-internships" class="page-section hidden"><div class="section-intro"><p class="eyebrow ink">TEACH. PRACTISE. GROW.</p><h2>Internships & teaching placements</h2><p class="muted">Explore opportunities with schools, learning centres and community partners. Apply through the portal and the Educate.KRD team will contact you about next steps.</p></div><div class="opportunity-toolbar"><div class="filter-pills"><button class="filter-pill active" data-internship-filter="all">All opportunities</button><button class="filter-pill" data-internship-filter="teaching">Teaching placements</button><button class="filter-pill" data-internship-filter="internship">Internships</button></div><span class="muted" id="internship-count">0 opportunities</span></div><div id="all-internships" class="cards-grid"></div></section>
+        <section id="section-activity" class="page-section hidden"><div class="section-intro"><p class="eyebrow ink">YOUR CONTRIBUTION</p><h2>My activity</h2><p class="muted">Your verified volunteering and teaching record.</p></div><div class="stats-grid compact-stats"><article class="stat-card"><p>Total points</p><strong id="activity-points">0</strong></article><article class="stat-card"><p>Volunteering hours</p><strong id="activity-volunteer">0</strong></article><article class="stat-card"><p>Teaching hours</p><strong id="activity-teaching">0</strong></article></div><article class="panel"><div class="panel-heading"><h3>Activity history</h3></div><div id="activity-history" class="table-wrap"><p class="empty-state">No activity recorded yet.</p></div></article></section>
+
+        <section id="section-admin" class="page-section hidden"><div class="section-intro"><p class="eyebrow ink">TEAM CONTROL CENTER</p><h2>Administration</h2><p class="muted">Manage portal content and record verified student contributions.</p></div>
+          <div class="admin-grid">
+            <article class="panel"><h3>Create an event</h3><form id="event-form" class="form-stack"><label>Event title<input id="event-title" required maxlength="140"></label><label>Description<textarea id="event-description" rows="3"></textarea></label><label>Date and time<input id="event-date" type="datetime-local" required></label><label>Location<input id="event-location" maxlength="160"></label><button class="btn btn-primary" type="submit">Publish event</button></form></article>
+            <article class="panel"><h3>Add a course</h3><form id="course-form" class="form-stack"><label>Course title<input id="course-title" required maxlength="140"></label><label>Description<textarea id="course-description" rows="3"></textarea></label><button class="btn btn-primary" type="submit">Publish course</button></form></article>
+            <article class="panel"><h3>Publish an internship / placement</h3><form id="internship-form" class="form-stack"><label>Opportunity title<input id="internship-title" required maxlength="140" placeholder="Teaching placement at a partner school"></label><label>Partner / organization<input id="internship-partner" required maxlength="140" placeholder="School or learning centre"></label><label>Type<select id="internship-type"><option value="teaching">Teaching placement</option><option value="internship">Internship</option></select></label><label>Location<input id="internship-location" maxlength="160" placeholder="Zakho"></label><label>Description<textarea id="internship-description" rows="3"></textarea></label><label>Eligibility / requirements<input id="internship-eligibility" maxlength="240" placeholder="e.g. Basic Education students"></label><label>Application deadline<input id="internship-deadline" type="date"></label><button class="btn btn-primary" type="submit">Publish opportunity</button></form></article>
+            <article class="panel"><h3>Record student contribution</h3><form id="activity-form" class="form-stack"><label>Student<select id="activity-student" required><option value="">Choose a student</option></select></label><label>Contribution type<select id="activity-category"><option value="volunteer">Volunteering</option><option value="teaching">Teaching</option></select></label><label>Hours<input id="activity-hours" type="number" min="0" max="500" step="0.25" required></label><label>Points<input id="activity-points" type="number" min="0" max="10000" step="1" value="0" required></label><label>Description<input id="activity-description" maxlength="200" required placeholder="e.g. Workshop facilitation"></label><button class="btn btn-primary" type="submit">Save contribution</button></form></article>
+            <article class="panel"><h3>Student directory</h3><div id="student-directory" class="table-wrap"><p class="empty-state">Loading students…</p></div></article>
+          </div>
+        </section>
+        <footer class="footer">Educate.KRD <span>·</span> SPEAK UP. TEACH UP.</footer>
+      </div>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
